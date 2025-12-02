@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&A Products</title>
+    <link rel="stylesheet" href="{% static 'store/CSS/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+</head>
+<body>
+
+    <section id="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo" class="logo">
+        </a>
+        
+        <nav>
+            <ul id="navbar">
+                <li><a  href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'Shop' %}">Shop</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'ContactUs' %}">Contact Us</a></li>
+                <li><a class="head-ache" href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a></li>
+            </ul>
+
+            <!-- Icons section (hamburger + shopping bag) -->
+            <div id="mobile-icons">
+
+                <a href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a>
+                <!-- 🟢 Hamburger Icon -->
+                <i id="hamburger" class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </section>
+
+
+    <!-- === MAIN CONTENT: PRIVACY POLICY === -->
+    <section id="policy-content">
+        <h1>Privacy Policy</h1>
+        <p><em>Last Updated: October 26, 2025</em></p>
+
+        <p>A&A Products ("we," "us," or "our") operates the [Your Website URL] website (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of Personal Information when you use our Service.</p>
+        <p>By using the Service, you agree to the collection and use of information in accordance with this policy.</p>
+
+        <h2>1. Information Collection and Use</h2>
+        <p>We collect several different types of information for various purposes to provide and improve our Service to you.</p>
+        
+        <h3>Personal Data</h3>
+        <p>While using our Service, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you ("Personal Data"). Personally identifiable information may include, but is not limited to:</p>
+        <ul>
+            <li>Email address</li>
+            <li>First name and last name</li>
+            <li>Phone number</li>
+            <li>Address, State, Province, ZIP/Postal code, City</li>
+            <li>Cookies and Usage Data</li>
+        </ul>
+
+        <h2>2. Use of Data</h2>
+        <p>A&A Products uses the collected data for various purposes:</p>
+        <ul>
+            <li>To provide and maintain the Service</li>
+            <li>To notify you about changes to our Service</li>
+            <li>To allow you to participate in interactive features of our Service when you choose to do so</li>
+            <li>To provide customer care and support</li>
+            <li>To provide analysis or valuable information so that we can improve the Service</li>
+            <li>To monitor the usage of the Service</li>
+            <li>To detect, prevent and address technical issues</li>
+        </ul>
+
+        <h2>3. Security of Data</h2>
+        <p>The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+
+        <h2>4. Changes to This Privacy Policy</h2>
+        <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+
+        <h2>5. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, please contact us:</p>
+        <ul>
+            <li>By email: support@aandaproducts.com</li>
+            <li>By visiting this page on our website: [Contact Page Link Placeholder]</li>
+        </ul>
+    </section>
+
+     <!-- === NEWSLETTER SIGNUP SECTION === -->
+    <section id="newsletter-signup" class="section-p1">
+        <div class="newsletter-text">
+            <h2>Sign Up For Newsletters</h2>
+            <p>Get E-mail updates about our latest shop and <span class="highlight-promo">special offers.</span></p>
+        </div>
+        <div class="form">
+            <input type="email" placeholder="Your email address">
+            <button class="normal">Sign Up</button>
+        </div>
+    </section>
+
+    <!-- === FOOTER SECTION === -->
+    <div class="footer-logo">
+        <img class="logo" src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo">
+    </div>
+    <!-- === FOOTER SECTION === -->
+   <footer id="footer" class="section-p1">
+        <!-- Column 1: Contact Info -->
+        <div class="col contact-info">
+            
+            <h4>Contact</h4>
+            <p class="limited-text">
+                <strong>Address:</strong> Özal caddesi, 52 sokak 23 bina, Daire 1 Yuzbağsıoğlu Ap 23
+                Yakuplu Mah Beylikdüzü, Istanbul Türkiye
+            </p>
+            <p><strong>E-mail Address:</strong> alishvira25@gmail.com</p>
+            <p><strong>Phone:</strong> 00905525615181</p>
+            <p><strong>Hours:</strong> 24/7</p>
+            
+            
+            <h4>Follow Us</h4>
+            <div class="follow-icons">
+                <a href="https://www.facebook.com/profile.php?id=61582722077421&sfnsn=wa" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://wa.me/c/905525615181" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/alishvira25?utm_source=qr&igsh=dDVkeDdhejIyZzFz" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Column 2: About Links -->
+        <div class="col links">
+            <h4>About</h4>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="{% url 'privacy' %}">Privacy Policy</a>
+            <a href="{% url 'TermsAndConditions' %}">Terms & Conditions</a>
+            <a href="{% url 'ContactUs' %}">Contact Us</a>
+        </div>
+
+        <!-- Column 3: My Account Links -->
+        <div class="col links">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <!-- Copyright Row -->
+        <div class="copyright">
+            <p>© 2025, A&A Products </p>
+        </div>
+
+    </footer>
+    <script src="{% static 'store/JS/script.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AA Products | Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="{% static 'store/CSS/admin-panel.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <img src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo"  class="logo">
+
+      <ul class="menu">
+        <li><a href="admin.html">Dashboard</a></li>
+        <li class="active"><a href="list-products.html">List Products</a></li>
+        <li><a href="add-product.html">Add New Product</a></li>
+        <li><a href="booked-products.html">Booked Products</a></li>
+        <li><a href="manage-users.html">Manage Users</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="#">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <h1>All Products 🧣</h1>
+        <p>Here you can view, edit, and manage all scarves in your store.</p>
+      </header>
+
+      <section class="table-section">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>SKU</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><img src="../images/scarf1.png" alt="Scarf" class="table-img"></td>
+              <td>Luxury Winter Scarf</td>
+              <td>SCF-101</td>
+              <td>Rs. 1,500</td>
+              <td><span class="status active">Active</span></td>
+              <td>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td><img src="../images/scarf2.png" alt="Scarf" class="table-img"></td>
+              <td>Classic Wool Wrap</td>
+              <td>SCF-102</td>
+              <td>Rs. 1,800</td>
+              <td><span class="status inactive">Out of Stock</span></td>
+              <td>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td><img src="../images/scarf3.png" alt="Scarf" class="table-img"></td>
+              <td>Handmade Cotton Scarf</td>
+              <td>SCF-103</td>
+              <td>Rs. 1,300</td>
+              <td><span class="status active">Active</span></td>
+              <td>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

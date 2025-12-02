@@ -1,0 +1,280 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | A&A Products</title>
+
+    <link rel="stylesheet" href="{% static 'store/CSS/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+<style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; }
+
+    .product-container {
+        display: flex; flex-wrap: wrap; max-width: 1200px;
+        margin: 50px auto; background-color: #fff; border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1); overflow: hidden;
+    }
+
+    .product-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 20px;
+    }
+
+    .product-image img {
+        width: 100%;
+        max-width: 350px;      /* Adjust width */
+        height: 380px;         /* 🔥 Controls image height nicely */
+        object-fit: cover;     /* Crop beautifully like e-commerce sites */
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+
+    .product-image:hover img { transform: scale(1.08); }
+
+    .product-details { flex: 1 1 400px; padding: 30px; }
+
+    .product-title { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+    .product-price { font-size: 24px; color: #c8a45d; margin-bottom: 20px; }
+
+    .product-description { font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+
+    .quantity-selector { display: flex; align-items: center; margin-bottom: 20px; }
+    .quantity-selector button {
+        width: 35px; height: 35px; border: none;
+        background-color: #c8a45d; color: #fff;
+        font-size: 20px; cursor: pointer; border-radius: 6px;
+    }
+
+    .quantity-selector input {
+        width: 60px; height: 35px; text-align: center;
+        margin: 0 10px; font-size: 16px;
+        border: 1px solid #ccc; border-radius: 6px;
+    }
+
+    .add-to-cart {
+        padding: 12px 25px; font-size: 18px;
+        background-color: #c8a45d; color: #fff;
+        border: none; border-radius: 8px; cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    .product-highlights {
+        margin-top: 20px;
+        padding-left: 0;
+        list-style: none;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #444;
+    }
+    .product-highlights li {
+        margin-bottom: 6px;
+    }
+
+    .add-to-cart:hover { background-color: #c8a45d; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; z-index: 100; padding-top: 60px;
+             left: 0; top: 0; width: 100%; height: 100%;
+             background-color: rgba(0,0,0,0.8); }
+
+    .modal-content { margin: auto; display: block; max-width: 80%; max-height: 80%; }
+
+    .close-modal {
+        position: absolute; top: 30px; right: 50px;
+        color: #fff; font-size: 40px; cursor: pointer;
+    }
+
+    @media(max-width: 768px){
+        .product-container { flex-direction: column; }
+        .product-image img { border-right: none; }
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<section id="header">
+    <a href="{% url 'home' %}">
+        <img src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo" class="logo">
+    </a>
+
+    <nav>
+        <ul id="navbar">
+            <li><a class="active" href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'Shop' %}">Shop</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'ContactUs' %}">Contact Us</a></li>
+            <li><a class="head-ache" href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a></li>
+        </ul>
+
+        <div id="mobile-icons">
+            <a href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a>
+            <i id="hamburger" class="fas fa-bars"></i>
+        </div>
+    </nav>
+</section>
+
+<!-- PRODUCT VIEW -->
+<div class="product-container">
+    <div class="product-image">
+
+        {% if product.image %}
+            <img id="mainImage" src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <img id="mainImage" src="{% static 'store/images/product.jpeg' %}" alt="No Image">
+        {% endif %}
+
+    </div>
+
+    <div class="product-details">
+        <h2 class="product-title">{{ product.name }}</h2>
+        <p class="product-price">{{ product.price }} TL</p>
+
+        <p class="product-description">
+            {% if product.description %}
+                {{ product.description }}
+            {% else %}
+                No description available.
+            {% endif %}
+        </p>
+
+        <div class="quantity-selector">
+            <button id="decrease">-</button>
+            <input type="number" id="quantity" value="1" min="1">
+            <button id="increase">+</button>
+        </div>
+
+        <button class="add-to-cart" 
+                data-id="{{ product.id }}"
+                onclick="addToCart(this)">
+            Add to Cart
+        </button>
+
+
+
+
+        <ul class="product-highlights">
+            <li>✔ Premium Handcrafted Wool</li>
+            <li>✔ Soft & Skin-Friendly</li>
+            <li>✔ Washable & Long Lasting</li>
+            <li>✔ Perfect for Winter & Gifting</li>
+        </ul>
+
+    </div>
+</div>
+
+<!-- MODAL IMAGE -->
+<div id="imgModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<script>
+    const qty = document.getElementById('quantity');
+    document.getElementById('increase').onclick = () => qty.value++;
+    document.getElementById('decrease').onclick = () => { if(qty.value>1) qty.value--; };
+
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const mainImage = document.getElementById("mainImage");
+    const closeModal = document.getElementsByClassName("close-modal")[0];
+
+    mainImage.onclick = function(){
+        modal.style.display = "block";
+        modalImg.src = this.src;
+    }
+
+    closeModal.onclick = function() { modal.style.display = "none"; }
+
+    window.onclick = function(e) { if (e.target == modal) modal.style.display = "none"; }
+</script>
+
+<!-- NEWSLETTER -->
+<section id="newsletter-signup" class="section-p1">
+    <div class="newsletter-text">
+        <h2>Sign Up For Newsletters</h2>
+        <p>Get E-mail updates about our latest shop and <span class="highlight-promo">special offers.</span></p>
+    </div>
+    <div class="form">
+        <input type="email" placeholder="Your email address">
+        <button class="normal">Sign Up</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-logo">
+        <img class="logo" src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo">
+    </div>
+    <!-- === FOOTER SECTION === -->
+   <footer id="footer" class="section-p1">
+        <!-- Column 1: Contact Info -->
+        <div class="col contact-info">
+            
+            <h4>Contact</h4>
+            <p class="limited-text">
+                <strong>Address:</strong> Özal caddesi, 52 sokak 23 bina, Daire 1 Yuzbağsıoğlu Ap 23
+                Yakuplu Mah Beylikdüzü, Istanbul Türkiye
+            </p>
+            <p><strong>E-mail Address:</strong> alishvira25@gmail.com</p>
+            <p><strong>Phone:</strong> 00905525615181</p>
+            <p><strong>Hours:</strong> 24/7</p>
+            
+            
+            <h4>Follow Us</h4>
+            <div class="follow-icons">
+                <a href="https://www.facebook.com/profile.php?id=61582722077421&sfnsn=wa" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://wa.me/c/905525615181" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/alishvira25?utm_source=qr&igsh=dDVkeDdhejIyZzFz" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Column 2: About Links -->
+        <div class="col links">
+            <h4>About</h4>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="{% url 'privacy' %}">Privacy Policy</a>
+            <a href="{% url 'TermsAndConditions' %}">Terms & Conditions</a>
+            <a href="{% url 'ContactUs' %}">Contact Us</a>
+        </div>
+
+        <!-- Column 3: My Account Links -->
+        <div class="col links">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <!-- Copyright Row -->
+        <div class="copyright">
+            <p>© 2025, A&A Products </p>
+        </div>
+
+    </footer>
+
+<script src="{% static 'store/JS/script.js' %}"></script>
+<script>
+    function addToCart(button) {
+        let productId = button.getAttribute("data-id");
+        let quantity = document.getElementById("quantity").value;
+        window.location.href = `/add-to-cart/${productId}/${quantity}/`;
+    }
+
+</script>
+
+</body>
+</html>

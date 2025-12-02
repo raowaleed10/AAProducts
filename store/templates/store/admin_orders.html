@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Orders Panel</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #d4b36c; /* Goldish theme */
+            color: #fff;
+            padding: 15px;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #faf3dd;
+        }
+
+        /* Status dropdown */
+        select {
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* Update button */
+        .btn {
+            padding: 8px 15px;
+            background: #d4b36c;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #b89654;
+        }
+
+        /* Success message */
+        .flash-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: none;
+            animation: fadein 0.5s, fadeout 0.5s 2s;
+        }
+
+        @keyframes fadein {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeout {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="flash-message" id="msgBox">Status Updated Successfully!</div>
+
+<div class="container">
+    <h1>Orders Management</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <!-- SAMPLE ROW (Later replaced by Django loop) -->
+        <tr>
+            <td>1001</td>
+            <td>Ali Khan</td>
+            <td>Winter Scarf</td>
+            <td>2</td>
+            <td>Rs 2400</td>
+            <td>
+                <select>
+                    <option>Processing</option>
+                    <option>Shipped</option>
+                    <option>Delivered</option>
+                </select>
+            </td>
+            <td>2025-11-17</td>
+            <td><button class="btn" onclick="updateStatus()">Update</button></td>
+        </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+    function updateStatus() {
+        const msg = document.getElementById("msgBox");
+        msg.style.display = "block";
+
+        setTimeout(() => {
+            msg.style.display = "none";
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AA Products | Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="{% static 'store/CSS/admin-panel.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+    
+    <img src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo"  class="logo">
+      
+      <ul class="menu">
+        <li class="active"><a href="#">Dashboard</a></li>
+        <li><a href="#">Listed Products</a></li>
+        <li><a href="#">Add New Product</a></li>
+        <li><a href="#">Booked Products</a></li>
+        <li><a href="#">Manage Users</a></li>
+        <li><a href="#">Settings</a></li>
+        <li><a href="#">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <h1>Welcome, Admin </h1>
+        <p>Manage your scarves, bookings, and store data easily.</p>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <h3>Total Products</h3>
+          <p>128</p>
+        </div>
+        <div class="card">
+          <h3>Booked Orders</h3>
+          <p>36</p>
+        </div>
+        <div class="card">
+          <h3>Active Users</h3>
+          <p>542</p>
+        </div>
+        <div class="card">
+          <h3>Revenue</h3>
+          <p>Rs. 215,000</p>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <h2>Recent Products</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>SKU</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Winter Wool Scarf</td>
+              <td>SCF-001</td>
+              <td>Rs. 1,500</td>
+              <td><span class="status active">Active</span></td>
+              <td><button class="edit-btn">Edit</button></td>
+            </tr>
+            <tr>
+              <td>Luxury Knit Scarf</td>
+              <td>SCF-002</td>
+              <td>Rs. 1,800</td>
+              <td><span class="status inactive">Out of Stock</span></td>
+              <td><button class="edit-btn">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

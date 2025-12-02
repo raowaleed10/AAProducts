@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&A Products</title>
+    <link rel="stylesheet" href="{% static 'store/CSS/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+</head>
+<body>
+
+    <section id="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo" class="logo">
+        </a>
+        
+        <nav>
+            <ul id="navbar">
+                <li><a class="active" href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'Shop' %}">Shop</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'ContactUs' %}">Contact Us</a></li>
+                <li><a class="head-ache" href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a></li>
+            </ul>
+
+            <!-- Icons section (hamburger + shopping bag) -->
+            <div id="mobile-icons">
+
+                <a href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a>
+                <!-- 🟢 Hamburger Icon -->
+                <i id="hamburger" class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </section>
+
+
+    <section id="hero">
+        <div class="hero-content">
+            <h4>Cozy and Luxurious</h4>
+            <h2>Handmade Winter Scarves</h2>
+            <h1>New Collection</h1>
+            <p>Wrap yourself in warmth. Explore our sustainable, ethical knitwear today.</p>
+            <a href="{% url 'Shop' %}">
+                <button class="shop-now-btn">Shop Now</button>
+            </a>
+        
+        </div>
+
+        <div class="hero-image">
+            <img src="{% static 'store/images/hero-model.png' %}" alt="Model wearing a handmade scarf" />
+        </div>
+    </section>
+
+
+   <section id="product1" class="section-p1">
+        <h2>Featured Products</h2>
+        <p>Winter Collection — New Modern Design</p>
+
+        <div class="pro-container">
+            {% for product in featured_products %}
+                <div class="pro">
+                    <a href="{% url 'product_detail' product.id %}">
+                        <div class="pro-img-wrapper"> 
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <img src="{% static 'store/images/product.jpeg' %}" alt="Default Image">
+                            {% endif %}
+                        </div>
+                    </a>
+                    <div class="des">
+                        <h4>{{ product.name }}</h4>
+
+                        {% if product.description %}
+                            <h>{{ product.description}}</h>
+                        {% else %}
+                            <p>No description available.</p>
+                        {% endif %}
+
+                        <div class="star">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+
+                        <h4>{{ product.price }} Tl</h4>
+                    </div>
+
+                    <a href="{% url 'product_detail' product.id %}">
+                        <i class="fas fa-shopping-cart cart"></i>
+                    </a>
+                </div>
+            {% empty %}
+                <p style="text-align:center;">No featured products available at the moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section id="winter-banner">
+        <div class="banner-content">
+            <h2>Winter is Here — Stay Warm in Style </h2>
+            <p>Discover our handmade winter scarves crafted with love, comfort, and timeless elegance.</p>
+            <a href="{% url 'Shop' %}">
+            <button class="explore-btn">Explore Collection</button>
+            </a>
+        </div>
+    </section>
+
+     <!-- === NEWSLETTER SIGNUP SECTION === -->
+    <section id="newsletter-signup" class="section-p1">
+        <div class="newsletter-text">
+            <h2>Sign Up For Newsletters</h2>
+            <p>Get E-mail updates about our latest shop and <span class="highlight-promo">special offers.</span></p>
+        </div>
+        <div class="form">
+            <input type="email" placeholder="Your email address">
+            <button class="normal">Sign Up</button>
+        </div>
+    </section>
+
+    <!-- === FOOTER SECTION === -->
+   <div class="footer-logo">
+        <img class="logo" src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo">
+    </div>
+    <!-- === FOOTER SECTION === -->
+   <footer id="footer" class="section-p1">
+        <!-- Column 1: Contact Info -->
+        <div class="col contact-info">
+            
+            <h4>Contact</h4>
+            <p class="limited-text">
+                <strong>Address:</strong> Özal caddesi, 52 sokak 23 bina, Daire 1 Yuzbağsıoğlu Ap 23
+                Yakuplu Mah Beylikdüzü, Istanbul Türkiye
+            </p>
+            <p><strong>E-mail Address:</strong> alishvira25@gmail.com</p>
+            <p><strong>Phone:</strong> 00905525615181</p>
+            <p><strong>Hours:</strong> 24/7</p>
+            
+            
+            <h4>Follow Us</h4>
+            <div class="follow-icons">
+                <a href="https://www.facebook.com/profile.php?id=61582722077421&sfnsn=wa" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://wa.me/c/905525615181" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/alishvira25?utm_source=qr&igsh=dDVkeDdhejIyZzFz" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Column 2: About Links -->
+        <div class="col links">
+            <h4>About</h4>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="{% url 'privacy' %}">Privacy Policy</a>
+            <a href="{% url 'TermsAndConditions' %}">Terms & Conditions</a>
+            <a href="{% url 'ContactUs' %}">Contact Us</a>
+        </div>
+
+        <!-- Column 3: My Account Links -->
+        <div class="col links">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <!-- Copyright Row -->
+        <div class="copyright">
+            <p>© 2025, A&A Products </p>
+        </div>
+
+    </footer>
+    <script src="{% static 'store/JS/script.js' %}"></script>
+
+</body>
+</html>

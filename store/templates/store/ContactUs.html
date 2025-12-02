@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&A Products</title>
+    <link rel="stylesheet" href="{% static 'store/CSS/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+</head>
+<body>
+    {% if messages %}
+    <div id="message-box">
+        {% for message in messages %}
+            <div class="success-message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <section id="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo" class="logo">
+        </a>
+        
+        <nav>
+            <ul id="navbar">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'Shop' %}">Shop</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a class="active" href="{% url 'ContactUs' %}">Contact Us</a></li>
+                <li><a class="head-ache" href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a></li>
+            </ul>
+
+            <!-- Icons section (hamburger + shopping bag) -->
+            <div id="mobile-icons">
+
+                <a href="{% url 'Cart' %}"><i class="fas fa-shopping-bag"></i></a>
+                <!-- 🟢 Hamburger Icon -->
+                <i id="hamburger" class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </section>
+
+    <section  class="contact-banner">
+        <h2>#Let's_Talk</h2>
+        <p>LEAVE A MESSAGE. We love to hear from you!</p>
+    </section>
+
+
+    <!-- === Contact Details and Map === -->
+    <section id="contact-details" class="section-p1">
+        <div class="details">
+            <span>GET IN TOUCH</span>
+            <h2>Visit one of our store locations or contact us today</h2>
+            <h3>Head Office</h3>
+            <ul>
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p class="limited-text"> Özal caddesi, 52 sokak 23 bina, Daire 1 Yuzbağsıoğlu Ap 23
+                        Yakuplu Mah Beylikdüzü, Istanbul Türkiye
+                    </p>
+                </li>
+                <li>
+                    <i class="far fa-envelope"></i>
+                    <p>alishvira25@gmail.com</p>
+                </li>
+                <li>
+                    <i class="fas fa-phone-alt"></i>
+                    <p>00905525615181</p>
+                </li>
+                <li>
+                    <i class="far fa-clock"></i>
+                    <p>24/7</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="map">
+            <!-- Mock Google Map Embed - Replace with your actual address when ready -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.745045900029!2d28.674618385086358!3d40.98706329749059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14caa073f0708745%3A0xd6c0a520e8ba1e27!2zWWFrdXBsdSwgw5Z6YWwgQ2QuIE5vOjUyIEQ6MjMgYmluYSwgRGFpcmUgMSwgMzQ1MjQgQmV5bGlrZMO8esO8L8Swc3RhbmJ1bCwgVMO8cmtpeWU!5e0!3m2!1sen!2s!4v1763367453492!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+    
+    <section id="form-details" class="section-p1">
+        <form action="{% url 'contact' %}" method="POST">
+            {% csrf_token %}
+            <span>LEAVE A MESSAGE</span>
+            <h2>We love to hear from you!</h2>
+
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="E-mail" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="message" cols="30" rows="10" placeholder="Your Message" required></textarea>
+
+            <button class="shop-now-btn">Send Message</button>
+        </form>
+    </section>
+
+
+    <section id="newsletter-signup" class="section-p1">
+        <div class="newsletter-text">
+            <h2>Sign Up For Newsletters</h2>
+            <p>Get E-mail updates about our latest shop and <span class="highlight-promo">special offers.</span></p>
+        </div>
+        <div class="form">
+            <input type="email" placeholder="Your email address">
+            <button class="normal">Sign Up</button>
+        </div>
+    </section>
+    <!-- === FOOTER SECTION === -->
+    <div class="footer-logo">
+        <img class="logo" src="{% static 'store/images/Logo.png' %}" alt="A&A Products Logo">
+    </div>
+    <!-- === FOOTER SECTION === -->
+   <footer id="footer" class="section-p1">
+        <!-- Column 1: Contact Info -->
+        <div class="col contact-info">
+            
+            <h4>Contact</h4>
+            <p class="limited-text">
+                <strong>Address:</strong> Özal caddesi, 52 sokak 23 bina, Daire 1 Yuzbağsıoğlu Ap 23
+                Yakuplu Mah Beylikdüzü, Istanbul Türkiye
+            </p>
+            <p><strong>E-mail Address:</strong> alishvira25@gmail.com</p>
+            <p><strong>Phone:</strong> 00905525615181</p>
+            <p><strong>Hours:</strong> 24/7</p>
+            
+            
+            <h4>Follow Us</h4>
+            <div class="follow-icons">
+                <a href="https://www.facebook.com/profile.php?id=61582722077421&sfnsn=wa" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://wa.me/c/905525615181" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/alishvira25?utm_source=qr&igsh=dDVkeDdhejIyZzFz" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Column 2: About Links -->
+        <div class="col links">
+            <h4>About</h4>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="{% url 'privacy' %}">Privacy Policy</a>
+            <a href="{% url 'TermsAndConditions' %}">Terms & Conditions</a>
+            <a href="{% url 'ContactUs' %}">Contact Us</a>
+        </div>
+
+        <!-- Column 3: My Account Links -->
+        <div class="col links">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <!-- Copyright Row -->
+        <div class="copyright">
+            <p>© 2025, A&A Products </p>
+        </div>
+
+    </footer>
+    <script src="{% static 'store/JS/script.js' %}"></script>
+
+
+</body>
+</html>
